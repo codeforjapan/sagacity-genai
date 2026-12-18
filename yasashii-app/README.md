@@ -41,6 +41,21 @@ docker compose -f docker-compose.prod.yml [-f docker-compose.verify.yml] -f dock
 
 ## 源内への登録
 
+### コマンドで登録する（おすすめ）
+
+コンテナを起動したホストで、リポジトリのルートから実行します。共通チーム（全員に見える）に登録されます。
+
+```bash
+scripts/register-exapp.sh yasashii-app/exapp.json
+```
+
+- APIキーは backend の `RAG_API_KEY` が自動で入ります
+- 何度実行しても重複しません。`exapp.json` を直して再実行すると、接続先とフォーム定義が更新されます
+- 名前・紹介文・使い方は、画面で直したものがあればそちらが残ります
+- 登録の API はブラウザのログインで得るトークンが要るので、curl ではなく backend コンテナの中から DB に書き込みます
+
+### 画面で登録する
+
 ヘッダー右上「アカウント」→「チーム管理」→ 対象チーム →「アプリの作成」で、次を入力します。
 
 | フォーム項目 | 入れる内容 |
