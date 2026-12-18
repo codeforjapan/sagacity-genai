@@ -1,0 +1,30 @@
+# 任意: やさしい日本語アプリ（フォーム型 exApp）
+#
+# 本番の compose に重ねて起動する:
+#   docker compose -f docker-compose.prod.yml [-f docker-compose.verify.yml] -f docker-compose.yasashii.yml up -d --build
+#
+# ホストポートは公開しない。backend から http://yasashii-app:8030/invoke で呼ぶ。
+# 登録手順は yasashii-app/README.md を参照。
+services:
+  yasashii-app:
+    build:
+      context: .
+      dockerfile: yasashii-app/Dockerfile
+    container_name: open-genai-yasashii-app
+    environment:
+      - RAG_API_KEY=${RAG_API_KEY:-local-rag-key}
+      - INTERNAL_SIGNING_SECRET=${INTERNAL_SIGNING_SECRET:?INTERNAL_SIGNING_SECRET を設定してください}
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-ollama}
+      - LLM_PROVIDERS=${LLM_PROVIDERS:-}
+      - LLM_FALLBACKS=${LLM_FALLBACKS:-}
+      - YASASHII_MODEL=${YASASHII_MODEL:-${DEFAULT_MODEL:-qwen2.5:7b}}
+      - YASASHII_EXTRA_BODY=${YASASHII_EXTRA_BODY:-}
+      - YASASHII_MAX_REVISIONS=${YASASHII_MAX_REVISIONS:-1}
+      - YASASHII_LLM_TIMEOUT=${YASASHII_LLM_TIMEOUT:-300}
+    expose:
+      - "8030"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
