@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # AI アプリ（exApp）を、画面の「アプリの作成」を使わずに登録する。
 #
-#   scripts/register-exapp.sh yasashii-app/exapp.json
+#   scripts/register-exapp.sh path/to/exapp.json
 #
 # - backend コンテナ（open-genai-backend）が動いているホストで実行する
 # - apiKey を書かなければ backend の RAG_API_KEY を使う
